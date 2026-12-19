@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Keyboard Driver &amp; Config Tool | Key Remapping · RGB Lighting · Macros</title>
+  <meta name="description" content="Web-based keyboard driver: no installation required. Connect your device to customize key remapping, RGB lighting effects, macro commands and magnetic switch actuation points. Supports multiple profiles, factory reset and config import/export for a wide range of Hall effect and mechanical keyboards." />
+  <style>
+    html, body { margin: 0; min-height: 100vh; background: #0e1016; }
+    #app { min-height: 100vh; }
+    .boot-loading {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: #0e1016;
+    }
+    .boot-spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.12); border-top-color: #5589ff;
+      animation: boot-spin 1s linear infinite;
+    }
+    @keyframes boot-spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="app"><div class="boot-loading"><div class="boot-spinner"></div></div></div>
+  <script>
+  (function(){
+    var KEY='versionSwitch.current';
+    // 宿主数据 = 版本策略 + 品牌标题表：构建期编码成一段不透明载荷（WMX1，同 public/config 的落盘编码），
+    // index.html 里不再明文列出客户域名清单；解码结果照样挂到 window 上给页面侧 version-switch.js 复用。
+    var HOST_DATA='WMX1:DEsEAgMNThpNVB1LEUhCC1wOGRpWVxRGW1JNVEQfVgNYDFgNVUVWG11GF0EZXEgBE0BcWkhNVQ0RCw4RQRdNVD1LER8SVBcXRkspQU0AQg4OBwgaRRdLWlEOAAcYAg4AXk0BHR8KBkpRFVwPEEcXAgJGFzhNGFRLOgESE1AYFAYbAUESRBNNVD1LER8SJRlDABsVBBsMAxAACBIeBl9VWg86VR9FTzJIDxUOHAkaCEtED1QTEkcXAgJGFzhNGFdLOgESDEcYHwgGCUIXQgUbGQcbAgNTF1hDTTJWG15GcE9NCQoABEYeEVkNAgQdHQxKTgwCTFwyRVsBWhlDAVtWMENGXgoDGAMbCkJeE1AYWQobAE1edkEZX0Q0GlAcWkEIAwURHk1edjhNCQoABEYSVBcKDRMdTzJIdkEYHAcAE0UeC1oHAx4VHwpGAUE4HAcAE0USJRk6VRgDCB0QVAgKF0gMEg8cWmQWEhsAFE05AThNGAcbCF5fHkEWFhsRQwwLQEFDTDAoNWIQK2JDKkUvTw4RQQIMAEgKCEASVBcgIiU1TQAKQQoBC0YNAltZG1BDKkUvTxwQQhEGD0saAlkdDUVPFAYZT0NGfhcAHA8ISl5VDBgUB0spQTRGXA4EQAUMCVlVChdNVTg5Jk05AThNCwgODkNVSRsDAhsBDwoWRE0MAQtLSw9SDUcUFQwGBE05AThNAwcKD0heEV4EWQobAE1IDy4ODQ4MCURbHXETHh8RH005AThNCxUaUBgeCEcEBBoEAQ4dRAdBDQkERQESPUYSEgcABA4IGlZPJiNJBVQQKEcEBBpUPQMFVEEyQj1LD0geCEcEBBoEAQ4dRAdBDQkERQESKEcEBBoEAQ4dRAdPJiNJBVQQKEcEBBpUPQMFVEEyQj1LAUxeDFACHx4bHwMAAwAAA0RFRWtxNmEkNCFWMEM/DxcdFw4IFUkdC1oHAx4VHwpKTgwCTEpLM19JEFQTE0spQTRGXgoDGAMbCkJeE1AYWQobAE1IDzAiNkY6CEtED1QTEkspQTRGSg8GDQ1LSw93VVYNHgofCB1GcE80TAUAA0JfWhlDNAAQAgBGcE80TA0MHk9fGUcFWQIYDBwXSAQKDxRHFEJWDEIABQxWQU0PQQIcHQMOAkxCWmhNLEsaHhYHTAQOAw8HAANTF1hDW0saHhYHTAQOAw8HAA9tVG5DHAwNDgALQU0ZBxZLSw97PWwiOCY4TScxb0EyQj1LDE9UEUxPAQAET0NGRgELBx9LOgFrWlwVFh8VHwBKTgwCTEpLDllRDlQTGEspQTRGQAoDAgMbFEJWDEIABQxaDgFGAUECBwoFAl9DF1MVAAgGCE05AThNAwcbCE4EH1QMHgcTQwEBWUFDTAsIFUJTTFIAGgAaCk05AThNDxYZSVdWH1AABUcXAgJGAUE1KEYoN30SJRk6VQ0GG0FQSwIBCQcEDkNXVkcUVUVWWSklY0EyMxs=';
+    var DATA=(function(s){
+      var bin=atob(s.slice(5)),k='witmod-config-0x5a',u=new Uint8Array(bin.length),i;
+      for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i)^k.charCodeAt(i%k.length);
+      var txt='';
+      try{ txt=new TextDecoder().decode(u); }
+      catch(e){ for(i=0;i<u.length;i++)txt+=String.fromCharCode(u[i]); txt=decodeURIComponent(escape(txt)); }
+      return JSON.parse(txt);
+    })(HOST_DATA);
+    var POLICY=DATA.policy;
+    window.__VERSION_POLICY__=POLICY;
+    var VERSIONS=POLICY.versions;
+    // 域名策略：value 是该域名允许的版本列表（第一个 = 本机没记录选择时的默认版本）。
+    // 只写一个 = 只跑该版本；写多个 = 多版并存、页内出切换按钮。
+    // hostname 子串匹配，命中多条取最长（与 brands.ts 的品牌匹配一致）。
+    function allowedFor(hostname){
+      var rules=POLICY.domains||{}, best=null, bestLen=-1;
+      for (var d in rules){
+        if(!rules.hasOwnProperty(d)) continue;
+        if (hostname.indexOf(d)>=0 && d.length>bestLen){ best=rules[d]; bestLen=d.length; }
+      }
+      if (best && best.length) return best;
+      return (POLICY.default && POLICY.default.length) ? POLICY.default : ['v2'];
+    }
+    // 纯版本入口：URL hash 首段就是版本 id（#/v2、#/v3 …），命中后强制该版本、不显示切换按钮。
+    // 版本 id 从 versions 里取，以后加 v3 不用改这里。
+    function entryVersion(){
+      var h=String(location.hash||'').replace(/^#/,'');
+      while(h.charAt(0)==='/') h=h.slice(1);
+      var seg=h.split(/[?#]/)[0].split('/')[0];
+      return seg && VERSIONS.hasOwnProperty(seg) ? seg : '';
+    }
+    var host=location.hostname||'';
+    // 按域名提前算品牌标题：v2 应用 JS 跑起来之前先把 <title> 定好，
+    // 消除 loading 期间的裸标题闪烁，并让 SEO 爬虫从首字节就拿到正确品牌标题。
+    // 映射跟策略一起放在上面的编码载荷里（DATA.titles），index.html 不留明文域名清单。
+    var BRAND_TITLE_MAP = DATA.titles;
+    var _brandTitle='';
+    for (var _bi=0; _bi<BRAND_TITLE_MAP.length; _bi++){
+      if (host.indexOf(BRAND_TITLE_MAP[_bi][0])>=0){ _brandTitle=BRAND_TITLE_MAP[_bi][1]; break; }
+    }
+    // 标题为空 = 不注入，保留 <head> 里的静态兜底标题
+    if (_brandTitle){
+      document.title = _brandTitle + ' Online Keyboard Driver & Config Tool | Key Remapping · RGB Lighting · Macros';
+    }
+    var allowed=allowedFor(host);
+    var locked=allowed.length===1;
+    var entry=entryVersion();
+    // 入口版本必须在该域名允许的列表里；不在就按普通访问走
+    var entryAllowed=!!entry && allowed.indexOf(entry)>=0;
+    // 纯版本入口 / 只跑单版本的域名：页内 version-switch.js 不再注入切换按钮
+    var hideSwitch=entryAllowed || locked;
+    if(hideSwitch) window.__versionSwitchHidden=true;
+    // 构建时替换为本次 app.js 的 mtime：版本页（v1.html/v2.html）按构建戳请求，
+    // 新构建 = 新 URL，避免浏览器命中旧版本页里指向的旧 app.js。
+    var BUILD_STAMP='1796117712869';
+    var cur;
+    if(locked){ cur=allowed[0]; }
+    else if(entryAllowed){ cur=entry; }
+    // 缓存里是本次允许的版本就尊重；否则回到该域名列表的第一个（默认版本）
+    else {
+      cur=localStorage.getItem(KEY);
+      if(!cur || !VERSIONS.hasOwnProperty(cur) || allowed.indexOf(cur)<0) cur=allowed[0];
+    }
+    var file=VERSIONS[cur];
+    function fail(msg){
+      var boot=document.getElementById('app');
+      if(boot) boot.innerHTML='<div style="color:#9aa3b0;font:14px/1.5 system-ui,&quot;Microsoft YaHei&quot;,sans-serif;text-align:center;padding-top:20vh">'+msg
+        +'<div style="margin-top:18px"><button type="button" onclick="location.reload()" style="cursor:pointer;background:#1b2030;color:#c7cfdb;border:1px solid #2c3446;border-radius:6px;padding:8px 22px;font:14px system-ui,&quot;Microsoft YaHei&quot;,sans-serif">重试</button></div></div>';
+    }
+    function fetchPage(left){
+      return fetch(file+'?v='+BUILD_STAMP,{cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error(); return r.text(); })
+        .catch(function(e){
+          if(left<=0) throw e;
+          return new Promise(function(res){ setTimeout(res,800); }).then(function(){ return fetchPage(left-1); });
+        });
+    }
+    fetchPage(2)
+      .then(function(html){
+       if(!/type\s*=\s*["']module["']/i.test(html)){
+          if(hideSwitch){ // 单版本域名 / 纯版本入口（#/v2 …）：剥掉旧站自带的切换按钮脚本
+            html=html.replace(/<script[^>]*version-switch[^>]*><\/script>\s*/gi,'');
+          }
+          document.open(); document.write(html); document.close(); return;
+        }
+        var doc=new DOMParser().parseFromString(html,'text/html');
+
+        var vm=doc.querySelector('meta[name="version"]');
+        var hm=document.querySelector('meta[name="version"]');
+        var ver=vm ? (vm.getAttribute('content')||'').trim() : cur;
+        if(!ver) ver=cur;
+        if(hm) hm.setAttribute('content', ver);
+        else { var m=document.createElement('meta'); m.name='version'; m.content=ver; document.head.appendChild(m); }
+
+        // 样式/图标：createElement 注入 head
+        Array.prototype.forEach.call(doc.querySelectorAll('link[rel="stylesheet"],link[rel="icon"]'), function(l){
+          var href=(l.getAttribute('href')||'').trim(); if(!href) return;
+          var el=document.createElement('link');
+          el.rel=l.getAttribute('rel')||'stylesheet';
+           var type=l.getAttribute('type'); if(type) el.type=type;
+          var media=l.getAttribute('media'); if(media) el.media=media;
+          el.href=new URL(href, location.href).href;
+          document.head.appendChild(el);
+        });
+
+
+        var appEl=document.getElementById('app');
+        if(!doc.getElementById('app') && appEl && doc.body){
+          var chunk=document.createElement('div'); chunk.innerHTML=doc.body.innerHTML;
+          Array.prototype.forEach.call(chunk.querySelectorAll('script'), function(s){ s.parentNode.removeChild(s); });
+          while(appEl.firstChild) appEl.removeChild(appEl.firstChild);
+          while(chunk.firstChild) appEl.appendChild(chunk.firstChild);
+        }
+
+        Array.prototype.forEach.call(doc.querySelectorAll('script'), function(s){
+          var el=document.createElement('script');
+          if(s.type) el.type=s.type;
+          var src=(s.getAttribute('src')||'').trim();
+          if(hideSwitch && /version-switch/i.test(src)) return;
+          if(src) el.src=new URL(src, location.href).href;
+          else el.textContent=s.textContent;
+          (document.body||document.head).appendChild(el);
+        });
+      })
+      .catch(function(){ fail('加载 '+file+' 失败，请检查文件或稍后重试'); });
+  })();
+  </script>
+</body>
+</html>

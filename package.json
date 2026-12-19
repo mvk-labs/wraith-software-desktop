@@ -1,0 +1,53 @@
+{
+  "name": "wraith-software-desktop",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for Wraith Online Keyboard Driver & Config Tool (https://wraith.software/) with WebHID support",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . \"Wraith Software\" --platform=win32 --arch=x64 --icon=assets/icon.ico --out=dist --overwrite --ignore=\"^/(dist|dist-builder)\"",
+    "dist:win": "electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "com.wraith.software.desktop",
+    "productName": "Wraith Software",
+    "directories": {
+      "output": "dist-builder"
+    },
+    "files": [
+      "main.js",
+      "main-preload.js",
+      "picker.html",
+      "picker-preload.js",
+      "offline.html",
+      "assets/**/*",
+      "offline-site/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "Wraith Software-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "Wraith Software-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "author": "Wraith Desktop Wrapper",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

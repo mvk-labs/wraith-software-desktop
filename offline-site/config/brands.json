@@ -1,0 +1,742 @@
+{
+  "_schema": {
+    "version": 1,
+    "desc": "品牌/域名配置单一数据源。v1（WitmodUI）与 v2（WitmodUI4.0）共用本文件，修改后 pack.js sync 会同步到 v2 的 public/config/brands.json。字段命名沿用 v1 原有命名，v2 侧做一次字段名映射。",
+    "fields": {
+      "matches": "匹配域名（hostname.includes 子串匹配，命中多个时取最长子串）",
+      "title": "品牌名 / 网页标签标题",
+      "icon": "站点图标路径（相对 assets/，如 image/logo/logo_kzzi_icon.png）",
+      "welcomeKey": "品牌专属欢迎语 i18n 键（v1 language.json 的 welcome* 体系）",
+      "company": "归属公司（侧栏 logo 取 logo_<company>.png）",
+      "companyList": "归属公司列表（非主域名下只允许这些 company 的设备连接）",
+      "lang": "强制语言（用户未主动选语言时生效）",
+      "langOption": "允许的语言列表（空/缺省 = 全部）",
+      "filters": "设备过滤器（WebHID requestDevice filters）",
+      "switchImg": "品牌专属磁开关图",
+      "checkKeyLabel": "品牌专属文案覆盖（如检查键按钮文案）",
+      "switchType": "磁轴列表过滤类型（klassegear = 过滤掉 index 9 的轴体）",
+      "themeBlue": "使用蓝色主题",
+      "showQrcode": "显示连接二维码",
+      "silvermonkeyLocal": "v1 专有：本地化缓存处理",
+      "brandNameKey": "v2 专有：本地化品牌名 i18n 键（brand* 体系）",
+      "defaultTheme": "v2 专有：默认主题 id",
+      "logoCompany": "v2 专有：强制使用的 logo company（覆盖设备 company）",
+      "keyboardBgImage": "v2 专有：品牌专属键盘整机图",
+      "specialMagneticSwitch": "v2 专有：使用特殊磁开关图标"
+    }
+  },
+  "brands": [
+    {
+      "matches": [
+        "kzzi.com"
+      ],
+      "title": "kzzi",
+      "icon": "image/logo/logo_kzzi_icon.png",
+      "welcomeKey": "welcomeKzzi",
+      "company": "kzzi",
+      "companyList": [
+        "kzzi"
+      ],
+      "filters": [
+        {
+          "vendorId": 1046,
+          "productId": 29698,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "showQrcode": true,
+      "brandNameKey": "brandKzzi",
+      "name": "kzzi"
+    },
+    {
+      "matches": [
+        "wraith.software"
+      ],
+      "title": "Wraith",
+      "icon": "image/logo/logo_mile_wraith.png",
+      "welcomeKey": "welcomeWraith",
+      "company": "mile_wraith",
+      "companyList": [
+        "mile_wraith"
+      ],
+      "lang": "en",
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "switchImg": "image/switch_wraith.png",
+      "brandNameKey": "brandWraith",
+      "name": "Wraith"
+    },
+    {
+      "matches": [
+        "qwertykey.eu"
+      ],
+      "title": "Qwerty",
+      "icon": "image/logo/logo_mile_qwerty.png",
+      "welcomeKey": "welcomeQwerty",
+      "company": "mile_qwerty",
+      "companyList": [
+        "mile_qwerty"
+      ],
+      "lang": "en",
+      "langOption": [
+        "en"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "switchImg": "image/switch.png",
+      "brandNameKey": "brandQwerty",
+      "defaultTheme": "redDark",
+      "specialMagneticSwitch": true,
+      "name": "Qwerty"
+    },
+    {
+      "matches": [
+        "varosoftware.com"
+      ],
+      "title": "VARO SW",
+      "icon": "image/logo/logo_mile_varo_icon.png",
+      "welcomeKey": "welcomeMileVaro",
+      "company": "mile_varo",
+      "companyList": [
+        "mile_varo",
+        "mile_varo_ultra"
+      ],
+      "filters": [
+        {
+          "vendorId": 1046,
+          "productId": 29554,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 4479,
+          "productId": 16390,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 4479,
+          "productId": 16391,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandVaro",
+      "name": "VARO SW"
+    },
+    {
+      "matches": [
+        "aulacn.com"
+      ],
+      "title": "AULA online device",
+      "icon": "image/logo/logo_suoai_icon.png",
+      "welcomeKey": "welcomeSuoai",
+      "company": "suoai",
+      "companyList": [
+        "suoai"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandSuoai",
+      "name": "AULA online device"
+    },
+    {
+      "matches": [
+        "storia-set-up.com"
+      ],
+      "title": "Storia-set-up",
+      "icon": "image/logo/logo_storia_icon.png",
+      "welcomeKey": "welcomeStoria",
+      "company": "storia",
+      "companyList": [
+        "storia"
+      ],
+      "filters": [
+        {
+          "vendorId": 1046,
+          "productId": 29554,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandStoria",
+      "name": "Storia-set-up"
+    },
+    {
+      "matches": [
+        "qmk.center"
+      ],
+      "title": "QMK",
+      "icon": "image/icon_keyboard.png",
+      "welcomeKey": "welcomeGaopan",
+      "company": "gaopan",
+      "companyList": [
+        "gaopan",
+        "gaopan_kuanglin",
+        "gaopan_yenkee",
+        "gaopan_magnet"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandGaopan",
+      "name": "QMK"
+    },
+    {
+      "matches": [
+        "engine1.buruberi.com"
+      ],
+      "title": "buruberi",
+      "icon": "image/icon_keyboard.png",
+      "welcomeKey": "welcomeGaopan",
+      "company": "gaopan",
+      "companyList": [
+        "gaopan",
+        "gaopan_kuanglin",
+        "gaopan_yenkee",
+        "gaopan_magnet"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandBurberi",
+      "name": "buruberi"
+    },
+    {
+      "matches": [
+        "machenike.com"
+      ],
+      "title": "MachenikeDriver",
+      "icon": "image/logo/logo_fengrun_machenike_icon.png",
+      "welcomeKey": "welcomeMachenike",
+      "company": "fengrun_machenike",
+      "companyList": [
+        "fengrun_machenike"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandMachenike",
+      "name": "MachenikeDriver"
+    },
+    {
+      "matches": [
+        "ess75.pressplayid.com"
+      ],
+      "title": "Essential75 HE by Press Play",
+      "icon": "image/logo/logo_mile_essential_icon.png",
+      "welcomeKey": "welcomeEssential",
+      "company": "mile_essential",
+      "companyList": [
+        "mile_essential"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandEssential",
+      "name": "Essential75 HE by Press Play"
+    },
+    {
+      "matches": [
+        "he.pressplayid.com"
+      ],
+      "title": "Pressplayid HE by Press Play",
+      "icon": "image/logo/logo_mile_essential_icon.png",
+      "welcomeKey": "welcomeHePressplayid",
+      "company": "mile_essential",
+      "companyList": [
+        "mile_essential"
+      ],
+      "lang": "en",
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandHepressplay",
+      "logoCompany": "mile_essential1",
+      "name": "Pressplayid HE by Press Play"
+    },
+    {
+      "matches": [
+        "fantechworld.com"
+      ],
+      "title": "FANTECH",
+      "icon": "image/logo/logo_fantech_icon.png",
+      "welcomeKey": "welcomeFantech",
+      "company": "sanpin_fantech",
+      "companyList": [
+        "sanpin_fantech"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandFantech",
+      "name": "FANTECH"
+    },
+    {
+      "matches": [
+        "tryhard-software.com"
+      ],
+      "title": "Tryhard",
+      "icon": "image/icon_keyboard.png",
+      "welcomeKey": "welcomeTryhard",
+      "company": "tryhard_software",
+      "companyList": [
+        "tryhard_software"
+      ],
+      "lang": "fr",
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "checkKeyLabel": "Aucune",
+      "brandNameKey": "brandTryhard",
+      "name": "Tryhard"
+    },
+    {
+      "matches": [
+        "silvermonkey.com"
+      ],
+      "title": "SMX Software",
+      "icon": "image/logo/logo_minghuaxin_smx_icon.png",
+      "welcomeKey": "welcomeSMX",
+      "company": "minghuaxin_smx",
+      "companyList": [
+        "minghuaxin_smx"
+      ],
+      "lang": "tr",
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "silvermonkeyLocal": true,
+      "brandNameKey": "brandSmx",
+      "name": "SMX Software"
+    },
+    {
+      "matches": [
+        "glick"
+      ],
+      "title": "G-clicker",
+      "icon": "image/logo/logo_sanpin_glick.png",
+      "welcomeKey": "welcomeGlick",
+      "company": "sanpin_glick",
+      "companyList": [
+        "sanpin_glick"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandGlick",
+      "keyboardBgImage": "image/bg/bg-keyboard-glick.png",
+      "name": "G-clicker"
+    },
+    {
+      "matches": [
+        "cidoo"
+      ],
+      "title": "Cidoo",
+      "icon": "image/logo/logo_mile_cidoo.png",
+      "welcomeKey": "welcomeCidoo",
+      "company": "mile_cidoo",
+      "companyList": [
+        "mile_cidoo"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandCidoo",
+      "name": "Cidoo"
+    },
+    {
+      "matches": [
+        "keyboard.klassegear.software"
+      ],
+      "title": "klassegear",
+      "icon": "image/logo/logo_klassegear.png",
+      "welcomeKey": "welcomeKlasseGear",
+      "company": "klassegear",
+      "companyList": [
+        "klassegear"
+      ],
+      "lang": "tr",
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "switchType": "klassegear",
+      "brandNameKey": "brandKlassegear",
+      "defaultTheme": "blueDark",
+      "name": "klassegear",
+      "themeBlue": true
+    },
+    {
+      "matches": [
+        "nsycagaming.com"
+      ],
+      "title": "nsycagaming",
+      "icon": "image/icon_keyboard.png",
+      "welcomeKey": "welcomeNsycagaming",
+      "company": "sanpin_nsycagaming",
+      "companyList": [
+        "sanpin_nsycagaming"
+      ],
+      "lang": "en",
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandNsycagaming",
+      "name": "nsycagaming"
+    },
+    {
+      "matches": [
+        "keycool.vip"
+      ],
+      "title": "KEYCOOL HUB",
+      "icon": "image/logo/logo_keycool_icon.png",
+      "welcomeKey": "welcomeKeycool",
+      "company": "keycool",
+      "companyList": [
+        "keycool"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandKeycool",
+      "name": "KEYCOOL HUB"
+    },
+    {
+      "matches": [
+        "kbdiy.vip"
+      ],
+      "title": "kbdiy",
+      "icon": "image/icon_keyboard.png",
+      "welcomeKey": "welcomeKbdiy",
+      "company": "kbdiy",
+      "companyList": [
+        "kbdiy"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandKbdiy",
+      "name": "kbdiy"
+    },
+    {
+      "matches": [
+        "itavaro.com"
+      ],
+      "title": "itavaro",
+      "icon": "image/icon_keyboard.png",
+      "welcomeKey": "welcomeTavaro",
+      "company": "tavaro",
+      "companyList": [
+        "tavaro"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandTavaro",
+      "name": "itavaro"
+    },
+    {
+      "matches": [
+        "millersoftware.cn"
+      ],
+      "title": "millersoftware",
+      "icon": "image/logo/logo_mile_abko.png",
+      "welcomeKey": "welcomeMillersoftware",
+      "company": "mile_abko",
+      "companyList": [
+        "mile_abko",
+        "mile_dentex",
+        "mile_zeus",
+        "mile_noir",
+        "hongfeng_epomaker"
+      ],
+      "filters": [
+        {
+          "vendorId": 1046,
+          "productId": 29554,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50022,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50023,
+          "usagePage": 65307,
+          "usage": 145
+        },
+        {
+          "vendorId": 11836,
+          "productId": 50024,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandAbko",
+      "name": "millersoftware"
+    },
+    {
+      "matches": [
+        "maroc4gaming.net"
+      ],
+      "title": "maroc4gaming",
+      "icon": "image/logo/logo_maroc4gaming.png",
+      "welcomeKey": "welcomeMaroc4gaming",
+      "company": "maroc4gaming",
+      "companyList": [
+        "maroc4gaming"
+      ],
+      "lang": "en",
+      "langOption": [
+        "en",
+        "ru"
+      ],
+      "filters": [
+        {
+          "vendorId": 11836,
+          "productId": 50021,
+          "usagePage": 65307,
+          "usage": 145
+        }
+      ],
+      "brandNameKey": "brandMaroc4gaming",
+      "name": "maroc4gaming"
+    }
+  ]
+}

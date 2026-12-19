@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cihaz Seç — Wraith Software</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #0e1016; color: #e6ebf5;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .wrap {
+      display: flex; flex-direction: column; height: 100%; padding: 20px;
+    }
+    h2 {
+      margin: 0 0 6px; font-size: 16px; font-weight: 600; color: #ffffff;
+    }
+    .sub {
+      margin: 0 0 14px; font-size: 12.5px; color: #9aa3b4; line-height: 1.4;
+    }
+    .list {
+      flex: 1; overflow-y: auto; border: 1px solid #242938;
+      background: #141720; border-radius: 8px; padding: 6px;
+    }
+    .empty {
+      display: flex; align-items: center; justify-content: center;
+      height: 100%; text-align: center; color: #7f889b; font-size: 13px; padding: 16px;
+    }
+    .item {
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 10px 12px; border-radius: 6px; cursor: pointer;
+      border: 1px solid transparent; transition: background 0.12s, border-color 0.12s;
+    }
+    .item:hover { background: #1c2130; }
+    .item.selected {
+      background: rgba(85, 137, 255, 0.16);
+      border-color: #5589ff;
+    }
+    .item-name { font-size: 13.5px; font-weight: 600; color: #f2f5fc; }
+    .item-meta { font-size: 11.5px; color: #8c96aa; font-family: Consolas, monospace; }
+    .actions {
+      display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;
+    }
+    button {
+      padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 500;
+      cursor: pointer; border: 1px solid #2e3548; background: #1b202e; color: #d5dce9;
+    }
+    button:hover { background: #252b3d; }
+    button.primary {
+      background: #5589ff; border-color: #5589ff; color: #ffffff;
+    }
+    button.primary:hover:not(:disabled) { background: #4477eb; }
+    button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2 id="title">Klavye / HID Cihazı Seçin</h2>
+    <p class="sub" id="subtitle">Wraith Software uygulamasına bağlamak istediğiniz cihazı seçin:</p>
+    <div class="list" id="deviceList">
+      <div class="empty">Uyumlu cihaz aranıyor... Klavyenizin USB kablosu veya alıcısının takılı olduğundan emin olun.</div>
+    </div>
+    <div class="actions">
+      <button type="button" id="cancelBtn">İptal</button>
+      <button type="button" id="connectBtn" class="primary" disabled>Bağlan</button>
+    </div>
+  </div>
+  <script>
+    const listEl = document.getElementById('deviceList');
+    const connectBtn = document.getElementById('connectBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const titleEl = document.getElementById('title');
+    let selectedId = null;
+
+    function render(payload) {
+      const devices = (payload && payload.devices) || [];
+      if (payload && payload.kind === 'usb') {
+        titleEl.textContent = 'USB Cihazı Seçin';
+      }
+      if (!devices.length) {
+        selectedId = null;
+        connectBtn.disabled = true;
+        listEl.innerHTML = '<div class="empty">Uyumlu cihaz bulunamadı.<br/>Klavyenizin bağlı olduğundan emin olun.</div>';
+        return;
+      }
+      if (!selectedId || !devices.some(d => d.deviceId === selectedId)) {
+        selectedId = devices[0].deviceId;
+      }
+      listEl.innerHTML = '';
+      devices.forEach((d) => {
+        const div = document.createElement('div');
+        div.className = 'item' + (d.deviceId === selectedId ? ' selected' : '');
+        const name = document.createElement('div');
+        name.className = 'item-name';
+        name.textContent = d.name;
+        const meta = document.createElement('div');
+        meta.className = 'item-meta';
+        meta.textContent = `VID: ${d.vendorId}  ·  PID: ${d.productId}` + (d.serialNumber ? `  ·  SN: ${d.serialNumber}` : '');
+        div.appendChild(name);
+        div.appendChild(meta);
+        div.addEventListener('click', () => {
+          selectedId = d.deviceId;
+          render(payload);
+        });
+        div.addEventListener('dblclick', () => {
+          window.pickerApi.selectDevice(d.deviceId);
+        });
+        listEl.appendChild(div);
+      });
+      connectBtn.disabled = !selectedId;
+    }
+
+    window.pickerApi.onDevices(render);
+    window.pickerApi.ready();
+    connectBtn.addEventListener('click', () => {
+      if (selectedId) window.pickerApi.selectDevice(selectedId);
+    });
+    cancelBtn.addEventListener('click', () => window.pickerApi.cancel());
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.pickerApi.cancel();
+      if (e.key === 'Enter' && selectedId) window.pickerApi.selectDevice(selectedId);
+    });
+  </script>
+</body>
+</html>
